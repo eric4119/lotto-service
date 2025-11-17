@@ -1,0 +1,57 @@
+<h1>📅 회차 목록</h1>
+<p>최근 20개 회차를 표시합니다.</p>
+
+<style>
+    .round-box {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 12px;
+        margin-bottom: 12px;
+        background: #fafafa;
+    }
+    .round-title {
+        font-size: 18px;
+        font-weight: 600;
+    }
+    .round-date {
+        color: #555;
+        font-size: 14px;
+    }
+    .nums {
+        margin-top: 6px;
+        font-size: 15px;
+    }
+    .num-box {
+        display: inline-block;
+        padding: 5px 8px;
+        background: #1976d2;
+        color: white;
+        border-radius: 50%;
+        margin-right: 4px;
+        font-size: 13px;
+    }
+    .bonus-box {
+        background: #ffb300;
+        color: black;
+        border-radius: 50%;
+        padding: 5px 8px;
+        margin-left: 4px;
+    }
+</style>
+
+{% for r in rounds %}
+<div class="round-box">
+    <div class="round-title">{{ r.round }}회차</div>
+    
+    <div class="nums">
+        {% for n in r.numbers %}
+            <span class="num-box">{{ n }}</span>
+        {% endfor %}
+        <span class="bonus-box">+ {{ r.bonus }}</span>
+    </div>
+
+    <div class="round-date">{{ r.date }}</div>
+</div>
+{% endfor %}
+
+<a href="{% url 'lotto:home' %}" class="back">⬅ 홈으로 돌아가기</a>

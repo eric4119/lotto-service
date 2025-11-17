@@ -1,0 +1,37 @@
+<div style="text-align:right; margin-bottom:10px;">
+    {% if user.is_authenticated %}
+        <span>{{ user.username }}님 안녕하세요! </span>
+        <a href="{% url 'lotto:logout' %}">로그아웃</a>
+    {% else %}
+        <a href="{% url 'lotto:login' %}">로그인</a> |
+        <a href="{% url 'lotto:signup' %}">회원가입</a>
+    {% endif %}
+</div>
+
+<h1>✨ 로또 웹사이트</h1>
+
+<h2>이번 회차 당첨 번호</h2>
+<p>{{ latest.round }}회차</p>
+
+<p>
+    {% for n in latest.numbers %}
+        <span>{{ n }}</span>
+    {% endfor %}
+    + 보너스 {{ latest.bonus }}
+</p>
+
+<hr>
+
+<h2>메뉴</h2>
+
+<a href="{% url 'lotto:round_list' %}">
+    <button>회차 목록</button>
+</a>
+
+<a href="{% url 'lotto:buy' %}">
+    <button>로또 구매</button>
+</a>
+
+<a href="{% url 'lotto:my_tickets' %}">
+    <button>내 로또</button>
+</a>

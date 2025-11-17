@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+
+# Django
+staticfiles/
+media/
+*.sqlite3
+
+# Environment
+.env
+
+# Docker
+postgres_data/
+*.log
+
+# VSCode
+.vscode/

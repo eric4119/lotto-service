@@ -1,0 +1,48 @@
+<h1>🎫 로또 구매</h1>
+<p>현재 구매 가능한 회차: <strong>{{ purchase_round }}회차</strong></p>
+
+<hr>
+
+<h2>① 자동 로또 번호 구매</h2>
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit" name="auto">자동 구매</button>
+</form>
+
+<hr>
+
+<h2>② 수동 로또 번호 구매</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <input type="number" name="n1" min="1" max="45" required>
+    <input type="number" name="n2" min="1" max="45" required>
+    <input type="number" name="n3" min="1" max="45" required>
+    <input type="number" name="n4" min="1" max="45" required>
+    <input type="number" name="n5" min="1" max="45" required>
+    <input type="number" name="n6" min="1" max="45" required>
+    <button type="submit" name="manual">수동 구매</button>
+</form>
+
+<hr>
+
+<h2>③ 내가 구매한 로또</h2>
+
+{% if buy_list %}
+    {% for t in buy_list %}
+        <p>
+            <strong>{{ t.round }}회차</strong> |
+            {{ t.type }} |
+            번호:
+            {% for n in t.numbers %}
+                {{ n }}
+            {% endfor %}
+        </p>
+    {% endfor %}
+{% else %}
+    <p>아직 구매한 로또가 없습니다.</p>
+{% endif %}
+
+<hr>
+
+<a href="{% url 'lotto:home' %}">⬅ 홈으로 돌아가기</a>

@@ -1,0 +1,48 @@
+<h1>🎟 내 티켓</h1>
+
+{% if tickets %}
+    {% for t in tickets %}
+    <div style="
+        border: 1px solid #ddd;
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 12px;
+        background: #fefefe;
+        width: 260px;
+    ">
+        <p><strong>{{ t.round }}회차</strong> ({{ t.type }})</p>
+
+        <p>
+            {% for n in t.numbers %}
+                <span style="
+                    display:inline-block;
+                    padding: 6px 10px;
+                    background:#1976d2;
+                    color:white;
+                    border-radius:50%;
+                    margin-right:4px;
+                ">
+                    {{ n }}
+                </span>
+            {% endfor %}
+        </p>
+
+        <form method="POST" action="{% url 'lotto:delete_ticket' t.index %}">
+            {% csrf_token %}
+            <button style="
+                background:red;
+                color:white;
+                padding:6px 10px;
+                border:none;
+                border-radius:6px;
+            ">삭제</button>
+        </form>
+    </div>
+    {% endfor %}
+{% else %}
+    <p>아직 구매한 티켓이 없습니다.</p>
+{% endif %}
+
+<hr>
+
+<a href="{% url 'lotto:home' %}">⬅ 홈으로 돌아가기</a>

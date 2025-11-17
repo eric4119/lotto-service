@@ -1,0 +1,45 @@
+<h1>📊 로또 통계</h1>
+
+<h2>전체 판매량: {{ total_sold }}장</h2>
+
+<hr>
+
+<h2>회차별 판매량</h2>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>회차</th>
+        <th>판매량</th>
+    </tr>
+    {% for s in round_sales %}
+    <tr>
+        <td>{{ s.round }}</td>
+        <td>{{ s.count }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<hr>
+
+<h2>회차별 당첨자 수</h2>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>회차</th>
+        <th>판매량</th>
+        <th>1등</th>
+        <th>2등</th>
+        <th>3등</th>
+        <th>4등</th>
+        <th>5등</th>
+    </tr>
+    {% for r in draw_results %}
+    <tr>
+        <td>{{ r.round }}</td>
+        <td>{{ r.sales }}</td>
+        <td>{{ r.1등 }}</td>
+        <td>{{ r.2등 }}</td>
+        <td>{{ r.3등 }}</td>
+        <td>{{ r.4등 }}</td>
+        <td>{{ r.5등 }}</td>
+    </tr>
+    {% endfor %}
+</table>

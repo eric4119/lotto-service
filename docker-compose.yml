@@ -1,0 +1,31 @@
+version: "3.9"
+
+services:
+  web:
+    build: .
+    container_name: lotto-web
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    environment:
+      DJANGO_SECRET_KEY: "dev-secret"
+      DJANGO_DEBUG: "1"
+
+  db:
+    image: postgres:16
+    container_name: lotto-db
+    environment:
+      POSTGRES_DB: lotto
+      POSTGRES_USER: lotto
+      POSTGRES_PASSWORD: lotto123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
